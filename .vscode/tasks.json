@@ -1,0 +1,51 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "smoke:proxy",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$ErrorActionPreference='Stop'; $base='http://localhost:5173/api'; $loginBody=@{username='admin';password='admin123'}|ConvertTo-Json; $login=Invoke-RestMethod -TimeoutSec 5 -Method Post -Uri ($base+'/auth/login') -ContentType 'application/json' -Body $loginBody; $headers=@{ Authorization=('Bearer '+$login.access_token) }; $u=Invoke-RestMethod -TimeoutSec 5 -Method Get -Uri ($base+'/usuario') -Headers $headers; $first=$u|Select-Object -First 1; if(-not $first){ throw 'No users returned' }; $id=[string]$first._id; $one=Invoke-RestMethod -TimeoutSec 5 -Method Get -Uri ($base+'/usuario/'+$id) -Headers $headers; Write-Output (\"OK userId=$id username=$($first.username) fetchedId=$($one._id)\")"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "smoke:proxy:node",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"(async()=>{const base='http://localhost:5173/api';const j=async(r)=>{const t=await r.text();try{return JSON.parse(t)}catch{return t}};const loginRes=await fetch(base+'/auth/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username:'admin',password:'admin123'})});if(!loginRes.ok) throw new Error('login '+loginRes.status+': '+await loginRes.text());const login=await j(loginRes);const token=login.access_token;const usersRes=await fetch(base+'/usuario',{headers:{authorization:'Bearer '+token}});if(!usersRes.ok) throw new Error('usuarios '+usersRes.status+': '+await usersRes.text());const users=await j(usersRes);const first=users[0];if(!first||!first._id) throw new Error('no users or missing _id');const oneRes=await fetch(base+'/usuario/'+first._id,{headers:{authorization:'Bearer '+token}});if(!oneRes.ok) throw new Error('usuario/:id '+oneRes.status+': '+await oneRes.text());const one=await j(oneRes);console.log('OK','userId='+first._id,'username='+first.username,'fetchedId='+one._id);})().catch(e=>{console.error(String(e&&e.stack||e));process.exit(1);});"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "smoke:proxy:file",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"scripts/smoke-proxy.mjs"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "check:5173",
+			"type": "shell",
+			"command": "curl",
+			"args": [
+				"-I",
+				"http://localhost:5173/"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

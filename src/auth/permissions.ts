@@ -49,7 +49,7 @@ const RBAC: Record<Role, Record<ModuleKey, ActionKey[]>> = {
     CATEGORIA: [],
     PRODUCTO: [],
     MOVIMIENTO: [],
-    KARDEX: ['read'],
+    KARDEX: [],
     TRANSPORTE: ['read', 'create', 'update', 'delete'],
     CONDUCTOR: ['read', 'create', 'update', 'delete'],
     RUTA_ENTREGA: ['read', 'create', 'update', 'state'],

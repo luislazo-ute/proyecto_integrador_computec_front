@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import Alert from '../../../components/Alert';
 import Loader from '../../../components/Loader';
 import { api } from '../../../lib/api';
+import { useAuth } from '../../../context/AuthContext';
 
 type Bodega = { id_bodega: number; nombre: string };
 
@@ -13,10 +14,12 @@ type CreateRutaDto = {
   fecha_programada: string;
   id_bodega: number;
   id_transporte: string;
+  id_usuario_encargado?: string;
 };
 
 export default function RutaEntregaForm() {
   const navigate = useNavigate();
+  const { userId } = useAuth();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -55,7 +58,12 @@ export default function RutaEntregaForm() {
     setSaving(true);
     setError(null);
     try {
-      await api.post('/ruta-entrega', form);
+      if (!userId) throw new Error('No autenticado');
+
+      await api.post('/ruta-entrega', {
+        ...form,
+        id_usuario_encargado: userId,
+      });
       navigate('/admin/rutas');
     } catch (e: any) {
       setError(e?.response?.data?.message ?? e?.message ?? 'No se pudo crear la ruta');

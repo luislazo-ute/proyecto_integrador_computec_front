@@ -122,7 +122,8 @@ export default function StockBodega() {
     return filtered.reduce((acc, p) => acc + Number((p as any).stock_bodega ?? 0), 0);
   }, [filtered]);
 
-  const selectedLabel = selectedBodega ? bodegaLabel(bodegaById.get(selectedBodega) as any) : '';
+  const selectedBodegaObj = selectedBodega ? bodegaById.get(selectedBodega) : undefined;
+  const selectedLabel = selectedBodegaObj ? bodegaLabel(selectedBodegaObj) : '';
 
   const canExport = !loading && !loadingStock && filtered.length > 0;
 

@@ -1,12 +1,10 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
-
 import PublicLayout from './layouts/PublicLayout';
 import AuthLayout from './layouts/AuthLayout';
 import AdminLayout from './layouts/AdminLayout';
 import ProtectedRoute from './routes/ProtectedRoute';
 import RoleGate from './routes/RoleGate';
 import AdminIndexRedirect from './routes/AdminIndexRedirect';
-
 import Home from './pages/public/Home';
 import About from './pages/public/About';
 import Login from './pages/auth/Login';
@@ -16,7 +14,6 @@ import ProductoList from './pages/admin/productos/ProductoList';
 import ProductoForm from './pages/admin/productos/ProductoForm';
 import TransporteList from './pages/admin/transportes/TransporteList';
 import TransporteForm from './pages/admin/transportes/TransporteForm';
-
 import BodegaList from './pages/admin/bodegas/BodegaList';
 import BodegaForm from './pages/admin/bodegas/BodegaForm';
 import MovimientoList from './pages/admin/movimientos/MovimientoList';
@@ -37,234 +34,111 @@ import RolList from './pages/admin/roles/RolList';
 import RolForm from './pages/admin/roles/RolForm';
 import Forbidden from './pages/Forbidden';
 import NotFound from './pages/NotFound';
-
 export default function App() {
-  return (
-    <Routes>
+    return (<Routes>
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
-        <Route path="/sobre" element={<About />} />
-        <Route path="/contacto" element={<Navigate to="/sobre" replace />} />
-        <Route path="/forbidden" element={<Forbidden />} />
+        <Route path="/" element={<Home />}/>
+        <Route path="/sobre" element={<About />}/>
+        <Route path="/contacto" element={<Navigate to="/sobre" replace/>}/>
+        <Route path="/forbidden" element={<Forbidden />}/>
       </Route>
 
       <Route element={<AuthLayout />}>
-        <Route path="/login" element={<Login />} />
+        <Route path="/login" element={<Login />}/>
       </Route>
 
       <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<AdminLayout />}>
-          <Route index element={<AdminIndexRedirect />} />
+          <Route index element={<AdminIndexRedirect />}/>
 
-          <Route
-            path="categorias"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="categorias" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <CategoriaList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="categorias/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+              </RoleGate>}/>
+          <Route path="categorias/:id" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <CategoriaForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="bodegas"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="bodegas" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <BodegaList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="bodegas/:id"
-            element={
-              <RoleGate allow={['ADMIN']}>
+              </RoleGate>}/>
+          <Route path="bodegas/:id" element={<RoleGate allow={['ADMIN']}>
                 <BodegaForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="productos"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="productos" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <ProductoList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="productos/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+              </RoleGate>}/>
+          <Route path="productos/:id" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <ProductoForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="movimientos"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="movimientos" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <MovimientoList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="movimientos/nuevo"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+              </RoleGate>}/>
+          <Route path="movimientos/nuevo" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <MovimientoForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="kardex"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="kardex" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <KardexList />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="stock-bodega"
-            element={
-              <RoleGate allow={['ADMIN', 'BODEGA']}>
+          <Route path="stock-bodega" element={<RoleGate allow={['ADMIN', 'BODEGA']}>
                 <StockBodega />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="transportes"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+          <Route path="transportes" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <TransporteList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="transportes/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="transportes/:id" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <TransporteForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="conductores"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+          <Route path="conductores" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <ConductorList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="conductores/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="conductores/:id" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <ConductorForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="rutas"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+          <Route path="rutas" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <RutaEntregaList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="rutas/nuevo"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="rutas/nuevo" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <RutaEntregaForm />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="rutas/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="rutas/:id" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <RutaEntregaDetail />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="guias"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+          <Route path="guias" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <GuiaRemisionList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="guias/nuevo"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="guias/nuevo" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <GuiaRemisionForm />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="guias/:id"
-            element={
-              <RoleGate allow={['ADMIN', 'LOGISTICA']}>
+              </RoleGate>}/>
+          <Route path="guias/:id" element={<RoleGate allow={['ADMIN', 'LOGISTICA']}>
                 <GuiaRemisionDetail />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="usuarios"
-            element={
-              <RoleGate allow={['ADMIN']}>
+          <Route path="usuarios" element={<RoleGate allow={['ADMIN']}>
                 <UsuarioList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="usuarios/:id"
-            element={
-              <RoleGate allow={['ADMIN']}>
+              </RoleGate>}/>
+          <Route path="usuarios/:id" element={<RoleGate allow={['ADMIN']}>
                 <UsuarioForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route
-            path="roles"
-            element={
-              <RoleGate allow={['ADMIN']}>
+          <Route path="roles" element={<RoleGate allow={['ADMIN']}>
                 <RolList />
-              </RoleGate>
-            }
-          />
-          <Route
-            path="roles/:id"
-            element={
-              <RoleGate allow={['ADMIN']}>
+              </RoleGate>}/>
+          <Route path="roles/:id" element={<RoleGate allow={['ADMIN']}>
                 <RolForm />
-              </RoleGate>
-            }
-          />
+              </RoleGate>}/>
 
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+          <Route path="*" element={<Navigate to="/admin" replace/>}/>
         </Route>
       </Route>
 
-      <Route path="*" element={<NotFound />} />
-    </Routes>
-  );
+      <Route path="*" element={<NotFound />}/>
+    </Routes>);
 }

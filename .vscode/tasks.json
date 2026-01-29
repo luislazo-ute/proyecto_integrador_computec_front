@@ -46,6 +46,36 @@
 			],
 			"isBackground": false,
 			"problemMatcher": []
+		},
+		{
+			"label": "rg api.delete",
+			"type": "shell",
+			"command": "rg \"api\\.delete\" -n src | powershell -NoProfile -Command \"Get-Content -Path - | Select-Object -First 200\"",
+			"isBackground": false
+		},
+		{
+			"label": "search api.delete",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command \"$files=Get-ChildItem -Path src -Recurse -File -Include *.ts,*.tsx; $hits=$files | Select-String -Pattern 'api\\.delete' -SimpleMatch; $hits | Select-Object -First 80 | ForEach-Object { '{0}:{1}: {2}' -f $_.Path,$_.LineNumber,$_.Line.Trim() }\"",
+			"isBackground": false
+		},
+		{
+			"label": "search api.delete v2",
+			"type": "shell",
+			"command": "powershell -NoProfile -Command '$files=Get-ChildItem -Path src -Recurse -File -Include *.ts,*.tsx; $hits=$files | Select-String -Pattern \"api.delete\" -SimpleMatch; $hits | Select-Object -First 120 | ForEach-Object { \"{0}:{1}: {2}\" -f $_.Path,$_.LineNumber,$_.Line.Trim() }'",
+			"isBackground": false
+		},
+		{
+			"label": "search api.delete v3",
+			"type": "shell",
+			"command": "$files = Get-ChildItem -Path src -Recurse -File -Include *.ts,*.tsx; $hits = $files | Select-String -Pattern 'api.delete' -SimpleMatch; $hits | Select-Object -First 120 | ForEach-Object { \"$($_.Path):$($_.LineNumber): $($_.Line.Trim())\" }",
+			"isBackground": false
+		},
+		{
+			"label": "search api.delete v4",
+			"type": "shell",
+			"command": "$files = Get-ChildItem -Path src -Recurse -File -Include *.ts,*.tsx; $hits = $files | Select-String -Pattern 'api.delete' -SimpleMatch; $hits | Select-Object -First 120 | ForEach-Object { Write-Output ($_.Path + ':' + $_.LineNumber + ': ' + $_.Line.Trim()) }",
+			"isBackground": false
 		}
 	]
 }
